@@ -2,9 +2,14 @@ name: Build APK
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -24,25 +29,54 @@ jobs:
       - name: Install build-tools
         run: sdkmanager "build-tools;34.0.0" "platforms;android-34"
 
-      # 密钥通过 Secret 传入（base64），不落仓库
-      - name: Decode keystore
+      # 优先使用配置的正式签名；没有时生成仅供测试安装的 CI 签名。
+      - name: Prepare signing key
         run: |
-          if [ -z "${{ secrets.KS_B64 }}" ]; then
-            echo "缺少 KS_B64 secret，无法签名" >&2
-            exit 1
+          if [ -n "${{ secrets.KS_B64 }}" ]; then
+            echo "${{ secrets.KS_B64 }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+            {
+              echo "KS_PASS=${{ secrets.KS_PASS }}"
+              echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}"
+              echo "KEY_PASS=${{ secrets.KEY_PASS }}"
+            } >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -noprompt \
+              -keystore "$RUNNER_TEMP/keystore.jks" \
+              -storepass "calorie-tracker-ci" \
+              -keypass "calorie-tracker-ci" \
+              -alias "calorie-tracker" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Calorie Tracker CI, OU=Build, O=XingLight, L=CN, ST=CN, C=CN"
+            {
+              echo "KS_PASS=calorie-tracker-ci"
+              echo "KEY_ALIAS=calorie-tracker"
+              echo "KEY_PASS=calorie-tracker-ci"
+            } >> "$GITHUB_ENV"
           fi
-          echo "${{ secrets.KS_B64 }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          echo "KS_PATH=$RUNNER_TEMP/keystore.jks" >> "$GITHUB_ENV"
 
       - name: Build
         run: ./build-apk.sh
-        env:
-          KS_PATH: ${{ runner.temp }}/keystore.jks
-          KS_PASS: ${{ secrets.KS_PASS }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASS }}
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: calorie-tracker-apk
           path: build/calorie-tracker.apk
+
+      # main 更新后自动维护同一个下载地址，避免每次找最新构建记录。
+      - name: Publish downloadable APK
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          target_commitish: ${{ github.sha }}
+          name: 热量账本 · 最新安装包
+          body: |
+            这是由 GitHub Actions 自动构建的 Android 安装包，支持 Android 7.0 及以上。
+
+            下载后打开 APK，并按系统提示允许当前浏览器或文件管理器安装未知来源应用。
+            如果没有配置正式签名密钥，此构建使用自动生成的 CI 签名，适合测试和直接安装；
+            后续替换为正式签名时可能需要先卸载旧版本。
+          files: build/calorie-tracker.apk
+          make_latest: true

@@ -7,6 +7,7 @@
 离线、无账号、无广告的 Android 个人热量与体重记录工具。
 
 [项目展示页](https://xinglight7.github.io/calorie-tracker/) ·
+[直接下载 APK](https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk) ·
 [源码](app/src/main) ·
 [构建说明](#构建)
 
@@ -163,6 +164,19 @@ keytool -genkeypair -v -keystore my.jks -alias mykey \
 ```
 
 **备份这个 keystore**。丢了就无法覆盖安装新版，只能卸载重装（本地数据会清空）。
+
+### 自动发布 APK
+
+向 `main` 推送代码时，GitHub Actions 会自动构建
+`build/calorie-tracker.apk`，并更新同一个 Release 下载地址：
+
+```text
+https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk
+```
+
+未配置 `KS_B64`、`KS_PASS`、`KEY_ALIAS`、`KEY_PASS` 四个 Secret 时，工作流会
+使用自动生成的 CI 签名，生成的 APK 可以直接侧载安装。配置正式签名后，工作流会
+自动改用正式密钥。
 
 ## 已知限制
 
