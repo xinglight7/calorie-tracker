@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'com.dsh.calorietracker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dsh.calorietracker"
+        minSdk 24
+        targetSdk 34
+        versionCode 5
+        versionName "1.4"
+    }
+
+    // 必须先声明 signingConfigs，buildTypes 里才能引用
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("KS_PATH")
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv("KS_PASS")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // 调试包用 debug 签名即可
+        }
+        release {
+            minifyEnabled false
+            if (System.getenv("KS_PATH")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

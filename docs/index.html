@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="热量账本：一个离线、无账号、无广告的 Android 个人热量与体重记录工具。"
+    />
+    <meta name="theme-color" content="#0e1210" />
+    <title>热量账本 · Calorie Ledger</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <img src="assets/icon.svg" alt="" />
+        <span>热量账本</span>
+      </a>
+      <nav>
+        <a href="#features">功能</a>
+        <a href="#preview">界面</a>
+        <a href="#build">构建</a>
+      </nav>
+      <a class="repo-button" href="https://github.com/xinglight7/calorie-tracker" target="_blank" rel="noreferrer">
+        GitHub <span>↗</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> OFFLINE-FIRST · ANDROID</div>
+          <h1>把热量与体重<br />记成一本<span>自己的账。</span></h1>
+          <p>
+            热量账本是一个无账号、无广告、无联网依赖的 Android 健康记录工具。
+            用固定食物清单、MET 运动换算、Mifflin–St Jeor 基础代谢和体重趋势，
+            帮你把每日摄入与消耗看清楚。
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="https://github.com/xinglight7/calorie-tracker" target="_blank" rel="noreferrer">
+              查看 GitHub 项目
+              <span>↗</span>
+            </a>
+            <a class="secondary" href="#build">阅读构建说明</a>
+          </div>
+          <div class="tech-line">
+            <span>Java</span>
+            <span>WebView</span>
+            <span>HTML / CSS / JS</span>
+            <span>Local Storage</span>
+          </div>
+        </div>
+
+        <div class="hero-app">
+          <div class="app-orbit">
+            <img src="assets/icon.svg" alt="热量账本应用图标" />
+          </div>
+          <div class="floating-card card-a">
+            <span>今日缺口</span>
+            <b>503 <small>kcal</small></b>
+          </div>
+          <div class="floating-card card-b">
+            <span>7 日均重</span>
+            <b>68.4 <small>kg</small></b>
+          </div>
+          <div class="floating-card card-c">
+            <i></i>
+            <span>全部数据保存在本机</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article><strong>0</strong><span>账号与广告</span></article>
+        <article><strong>24</strong><span>最低 Android SDK</span></article>
+        <article><strong>5</strong><span>核心页面</span></article>
+        <article><strong>100%</strong><span>本地数据存储设计</span></article>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-title">
+          <span>01 / FEATURES</span>
+          <h2>不只是记一个数字</h2>
+          <p>围绕“每天怎么吃、动了多少、趋势如何”组织完整记录流程。</p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon">食</div>
+            <h3>饮食与宏量营养素</h3>
+            <p>固定食物清单快速勾选，支持份数增减，实时统计热量、蛋白质、碳水和脂肪。</p>
+          </article>
+          <article>
+            <div class="feature-icon">动</div>
+            <h3>按 MET 计算运动</h3>
+            <p>根据 MET、体重与分钟数计算运动消耗，不把日常活动和刻意运动重复叠加。</p>
+          </article>
+          <article>
+            <div class="feature-icon">势</div>
+            <h3>缺口趋势</h3>
+            <p>7 / 14 / 30 天窗口统计缺口，只把真正有饮食或运动记录的日子纳入平均。</p>
+          </article>
+          <article>
+            <div class="feature-icon">重</div>
+            <h3>体重日历与曲线</h3>
+            <p>日历记录、30 天曲线、7 日均值和变化量，把注意力从单日波动移到长期趋势。</p>
+          </article>
+          <article>
+            <div class="feature-icon">备</div>
+            <h3>清单与备份</h3>
+            <p>支持自定义食物、运动、批量导入，以及 JSON 数据的导出与导入设计。</p>
+          </article>
+          <article>
+            <div class="feature-icon">离</div>
+            <h3>离线优先</h3>
+            <p>无账号系统，页面和业务逻辑装入 App，日常记录不依赖远程服务。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section preview-section" id="preview">
+        <div class="section-title">
+          <span>02 / INTERFACE</span>
+          <h2>为每天高频操作设计</h2>
+          <p>深色低刺激界面、大号核心数据、快速勾选和当日日期导航。</p>
+        </div>
+
+        <div class="phone-row">
+          <div class="phone">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="phone-head"><span>‹</span><b>7月12日 · 今天</b><span>›</span></div>
+              <div class="metric-panel">
+                <small>今日热量缺口</small>
+                <strong>503<span>kcal</span></strong>
+                <div class="progress"><i></i></div>
+                <div class="mini-grid">
+                  <span>基础代谢 <b>1541</b></span>
+                  <span>净摄入 <b>1183</b></span>
+                </div>
+              </div>
+              <div class="phone-card">
+                <small>今日饮食</small>
+                <div class="food-row checked"><i>✓</i><span>鸡蛋</span><b>2</b></div>
+                <div class="food-row"><i></i><span>鸡胸肉</span><b>0</b></div>
+                <div class="food-row checked dim"><i>✓</i><span>米饭</span><b>1</b></div>
+              </div>
+              <div class="phone-tabs"><b>饮食</b><span>运动</span><span>趋势</span><span>体重</span></div>
+            </div>
+          </div>
+
+          <div class="phone">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="phone-head"><span>‹</span><b>缺口趋势</b><span>›</span></div>
+              <div class="phone-card">
+                <small>最近 7 天</small>
+                <div class="trend-stats">
+                  <div><span>日均</span><b>436</b></div>
+                  <div><span>达标</span><b>5/6</b></div>
+                </div>
+                <div class="bars">
+                  <i style="height: 52%"></i><i style="height: 75%"></i>
+                  <i style="height: 43%"></i><i style="height: 66%"></i>
+                  <i style="height: 88%"></i><i style="height: 61%"></i>
+                  <i class="empty"></i>
+                </div>
+              </div>
+              <div class="phone-card">
+                <small>趋势明细</small>
+                <div class="timeline-row"><span>7月12日</span><b class="green">+512</b></div>
+                <div class="timeline-row"><span>7月11日</span><b class="green">+476</b></div>
+                <div class="timeline-row"><span>7月10日</span><b class="red">-82</b></div>
+              </div>
+              <div class="phone-tabs"><span>饮食</span><span>运动</span><b>趋势</b><span>体重</span></div>
+            </div>
+          </div>
+
+          <div class="phone">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="phone-head"><span>‹</span><b>体重记录</b><span>›</span></div>
+              <div class="phone-card">
+                <small>今日体重</small>
+                <strong class="weight-number">68.4<span>kg</span></strong>
+                <div class="progress"><i style="width:68%"></i></div>
+              </div>
+              <div class="phone-card">
+                <small>最近 7 日</small>
+                <svg viewBox="0 0 240 72" class="weight-chart" aria-label="体重趋势示意图">
+                  <path d="M5 50 C30 44, 48 56, 72 46 S118 53, 142 36 S184 42, 235 18" />
+                </svg>
+                <div class="mini-grid">
+                  <span>7日均 <b>68.7</b></span>
+                  <span>30天 <b class="green">-2.3</b></span>
+                </div>
+              </div>
+              <div class="phone-tabs"><span>饮食</span><span>运动</span><span>趋势</span><b>体重</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section engineering">
+        <div class="section-title">
+          <span>03 / ENGINEERING</span>
+          <h2>一些有意思的实现</h2>
+        </div>
+        <div class="engineer-grid">
+          <article>
+            <span>01</span>
+            <h3>稳定的本地源</h3>
+            <p>通过拦截自定义 HTTPS 域名，从 Android assets 返回页面，给 localStorage 一个稳定 origin。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>原生日期注入</h3>
+            <p>用 Android Calendar 注入设备本地日期，避免 WebView 进程时区与系统不一致导致日期错位。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>趋势去噪</h3>
+            <p>平均值只使用有效记录日，避免“没记录等于零摄入”的假缺口污染长期趋势。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>单文件业务层</h3>
+            <p>所有界面与计算逻辑集中在一个可离线调用的 HTML 中，降低小项目维护成本。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split">
+        <article class="info-panel privacy-panel">
+          <span>PRIVACY</span>
+          <h2>数据留在设备上</h2>
+          <p>
+            当前版本使用 WebView localStorage 保存身体资料、饮食、运动和体重数据，
+            不建立用户账号，也不依赖远程数据库。
+          </p>
+          <ul>
+            <li>无广告 SDK</li>
+            <li>无第三方统计</li>
+            <li>支持 JSON 备份设计</li>
+          </ul>
+        </article>
+        <article class="info-panel roadmap-panel">
+          <span>ROADMAP</span>
+          <h2>下一步改进</h2>
+          <p>源码审查发现了几项可以继续完善的地方：</p>
+          <ul>
+            <li>完善 WebView 文件导入/导出桥接</li>
+            <li>加强备份 JSON 结构与字段校验</li>
+            <li>关闭系统自动备份并完善隐私声明</li>
+            <li>为删除操作增加确认或撤销</li>
+            <li>完善数值范围与无障碍支持</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section build-section" id="build">
+        <div>
+          <span>BUILD IT YOURSELF</span>
+          <h2>从源码构建</h2>
+          <p>使用 JDK 17 和 Android SDK 34。仓库包含 GitHub Actions 构建工作流和免 Gradle 的构建脚本。</p>
+        </div>
+        <pre><code><span>git clone</span> https://github.com/xinglight7/calorie-tracker.git
+<span>cd</span> calorie-tracker
+
+<span># 配置 JDK 17 / Android SDK 后</span>
+./build-apk.sh</code></pre>
+      </section>
+
+      <section class="cta">
+        <span>OPEN SOURCE PROJECT</span>
+        <h2>如果它对你有帮助，欢迎留下一个 Star。</h2>
+        <p>项目源码、构建流程和后续改进记录都在 GitHub 仓库中。</p>
+        <a href="https://github.com/xinglight7/calorie-tracker" target="_blank" rel="noreferrer">
+          前往 GitHub
+          <span>↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>热量账本 · Calorie Tracker</span>
+      <a href="https://xinglight7.github.io">返回 XingLight 个人主页 →</a>
+    </footer>
+  </body>
+</html>

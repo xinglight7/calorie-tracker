@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install build-tools
+        run: sdkmanager "build-tools;34.0.0" "platforms;android-34"
+
+      # 密钥通过 Secret 传入（base64），不落仓库
+      - name: Decode keystore
+        run: |
+          if [ -z "${{ secrets.KS_B64 }}" ]; then
+            echo "缺少 KS_B64 secret，无法签名" >&2
+            exit 1
+          fi
+          echo "${{ secrets.KS_B64 }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+
+      - name: Build
+        run: ./build-apk.sh
+        env:
+          KS_PATH: ${{ runner.temp }}/keystore.jks
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: calorie-tracker-apk
+          path: build/calorie-tracker.apk
