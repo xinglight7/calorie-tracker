@@ -6,8 +6,12 @@
 
 离线、无账号、无广告的 Android 个人热量与体重记录工具。
 
+<a href="https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk">
+  <img src="https://img.shields.io/badge/DOWNLOAD_ANDROID_APK-4ADE80?style=for-the-badge&amp;logo=android&amp;logoColor=07100A" alt="下载 Android APK" height="46" />
+</a>
+
 [项目展示页](https://xinglight7.github.io/calorie-tracker/) ·
-[直接下载 APK](https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk) ·
+[下载页面](https://github.com/xinglight7/calorie-tracker/releases/tag/latest-apk) ·
 [源码](app/src/main) ·
 [构建说明](#构建)
 
@@ -16,6 +20,26 @@
 一个只为自己用的 Android 热量记账 App。固定食物清单勾选 + 自定义运动勾选 + 代谢缺口计算 + 体重日历。
 
 无账号、无联网、无广告。所有数据只存在本机。
+
+## 下载与安装
+
+[**下载最新版 Android 安装包 →**](https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk)
+
+固定下载地址：
+
+```text
+https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk
+```
+
+**系统要求：** Android 7.0（API 24）或更高版本。
+
+1. 在手机上点击上面的下载按钮，等待 `calorie-tracker.apk` 下载完成。
+2. 打开下载文件；若系统提示“禁止安装未知应用”，按提示允许当前浏览器或文件管理器安装。
+3. 完成安装后打开“热量账本”，无需注册或登录。
+
+> 当前安装包由 GitHub Actions 自动构建。仓库没有配置正式签名密钥时，会使用自动生成的
+> CI 签名，日常侧载安装不受影响。如果手机里已经安装过其他签名的同一应用，请先导出备份并
+> 卸载旧版本，再安装新包。
 
 ## 功能
 
