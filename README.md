@@ -7,7 +7,7 @@
 离线、无账号、无广告的 Android 个人热量与体重记录工具。
 
 <a href="https://github.com/xinglight7/calorie-tracker/releases/download/latest-apk/calorie-tracker.apk">
-  <img src="https://img.shields.io/badge/DOWNLOAD_ANDROID_APK-4ADE80?style=for-the-badge&amp;logo=android&amp;logoColor=07100A" alt="下载 Android APK" height="46" />
+  <img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E4%B8%8B%E8%BD%BD-Android_APK-4ADE80?style=for-the-badge&amp;logo=android&amp;logoColor=07100A" alt="立即下载 Android APK" height="46" />
 </a>
 
 [项目展示页](https://xinglight7.github.io/calorie-tracker/) ·
